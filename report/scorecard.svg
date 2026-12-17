@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="728" viewBox="0 0 900 728" role="img">
+<title>windows-ui compared with GPUI and WinUI</title>
+<rect width="900" height="728" rx="8" fill="white"/>
+<g font-family="Segoe UI, sans-serif" fill="#24292f">
+<text x="20" y="34" font-size="20" font-weight="600">Shorter is better</text>
+<text x="880" y="34" font-size="12" fill="#57606a" text-anchor="end">Intel Core i9-12900K, NVIDIA T1000 8GB, 144 DPI, Dec 17 2026</text>
+<text x="20" y="70" font-size="14" font-weight="600">Crates the library depends on</text>
+<text x="20" y="94" font-size="13" font-weight="600">windows-ui</text>
+<rect x="102" y="80" width="8.0" height="19" rx="3" fill="#0969da"/>
+<text x="116.0" y="94" font-size="13" font-weight="600">9 crates</text>
+<text x="20" y="120" font-size="13">GPUI</text>
+<rect x="102" y="106" width="230.0" height="19" rx="3" fill="#8c959f"/>
+<text x="338.0" y="120" font-size="13">249 crates  (28x)</text>
+<text x="20" y="146" font-size="13">WinUI</text>
+<rect x="102" y="132" width="9.0" height="19" rx="3" fill="#8c959f"/>
+<text x="117.0" y="146" font-size="13">10 crates</text>
+<text x="460" y="70" font-size="14" font-weight="600">First build, table app</text>
+<text x="460" y="94" font-size="13" font-weight="600">windows-ui</text>
+<rect x="542" y="80" width="24.0" height="19" rx="3" fill="#0969da"/>
+<text x="572.0" y="94" font-size="13" font-weight="600">5.2 s</text>
+<text x="460" y="120" font-size="13">GPUI</text>
+<rect x="542" y="106" width="230.0" height="19" rx="3" fill="#8c959f"/>
+<text x="778.0" y="120" font-size="13">50.4 s  (9.7x)</text>
+<text x="460" y="146" font-size="13">WinUI</text>
+<rect x="542" y="132" width="58.0" height="19" rx="3" fill="#8c959f"/>
+<text x="606.0" y="146" font-size="13">12.7 s  (2.4x)</text>
+<text x="20" y="182" font-size="14" font-weight="600">Rebuild after a one-line edit</text>
+<text x="20" y="206" font-size="13" font-weight="600">windows-ui</text>
+<rect x="102" y="192" width="71.0" height="19" rx="3" fill="#0969da"/>
+<text x="179.0" y="206" font-size="13" font-weight="600">0.9 s</text>
+<text x="20" y="232" font-size="13">GPUI</text>
+<rect x="102" y="218" width="230.0" height="19" rx="3" fill="#8c959f"/>
+<text x="338.0" y="232" font-size="13">2.9 s  (3.2x)</text>
+<text x="20" y="258" font-size="13">WinUI</text>
+<rect x="102" y="244" width="105.0" height="19" rx="3" fill="#8c959f"/>
+<text x="213.0" y="258" font-size="13">1.3 s  (1.5x)</text>
+<text x="460" y="182" font-size="14" font-weight="600">App size, with the files it ships</text>
+<text x="460" y="206" font-size="13" font-weight="600">windows-ui</text>
+<rect x="542" y="192" width="4.0" height="19" rx="3" fill="#0969da"/>
+<text x="552.0" y="206" font-size="13" font-weight="600">1.1 MB</text>
+<text x="460" y="232" font-size="13">GPUI</text>
+<rect x="542" y="218" width="33.0" height="19" rx="3" fill="#8c959f"/>
+<text x="581.0" y="232" font-size="13">8.7 MB  (8.0x)</text>
+<text x="460" y="258" font-size="13">WinUI</text>
+<rect x="542" y="244" width="230.0" height="19" rx="3" fill="#8c959f"/>
+<text x="778.0" y="258" font-size="13">61.0 MB  (56x)</text>
+<text x="20" y="294" font-size="14" font-weight="600">Time to open a 20 MB document</text>
+<text x="20" y="318" font-size="13" font-weight="600">windows-ui</text>
+<rect x="102" y="304" width="28.0" height="19" rx="3" fill="#0969da"/>
+<text x="136.0" y="318" font-size="13" font-weight="600">236 ms</text>
+<text x="20" y="344" font-size="13">GPUI</text>
+<rect x="102" y="330" width="94.0" height="19" rx="3" fill="#8c959f"/>
+<text x="202.0" y="344" font-size="13">798 ms  (3.4x)</text>
+<text x="20" y="370" font-size="13">WinUI</text>
+<rect x="102" y="356" width="230.0" height="19" rx="3" fill="#8c959f"/>
+<text x="338.0" y="370" font-size="13">1,958 ms  (8.3x)</text>
+<text x="460" y="294" font-size="14" font-weight="600">Typing delay, 20 MB document</text>
+<text x="460" y="318" font-size="13" font-weight="600">windows-ui</text>
+<rect x="542" y="304" width="9.0" height="19" rx="3" fill="#0969da"/>
+<text x="557.0" y="318" font-size="13" font-weight="600">19 ms</text>
+<text x="460" y="344" font-size="13">GPUI</text>
+<rect x="542" y="330" width="230.0" height="19" rx="3" fill="#8c959f"/>
+<text x="778.0" y="344" font-size="13">468 ms  (25x)</text>
+<text x="460" y="370" font-size="13">WinUI</text>
+<rect x="542" y="356" width="44.0" height="19" rx="3" fill="#8c959f"/>
+<text x="592.0" y="370" font-size="13">89 ms  (4.7x)</text>
+<text x="20" y="406" font-size="14" font-weight="600">Scrolling delay, 10,000-row table</text>
+<text x="20" y="430" font-size="13" font-weight="600">windows-ui</text>
+<rect x="102" y="416" width="123.0" height="19" rx="3" fill="#0969da"/>
+<text x="231.0" y="430" font-size="13" font-weight="600">18 ms</text>
+<text x="20" y="456" font-size="13">GPUI</text>
+<rect x="102" y="442" width="135.0" height="19" rx="3" fill="#8c959f"/>
+<text x="243.0" y="456" font-size="13">20 ms</text>
+<text x="20" y="482" font-size="13">WinUI</text>
+<rect x="102" y="468" width="230.0" height="19" rx="3" fill="#8c959f"/>
+<text x="338.0" y="482" font-size="13">34 ms  (1.9x)</text>
+<text x="460" y="406" font-size="14" font-weight="600">Memory, 10,000-row table</text>
+<text x="460" y="430" font-size="13" font-weight="600">windows-ui</text>
+<rect x="542" y="416" width="148.0" height="19" rx="3" fill="#0969da"/>
+<text x="696.0" y="430" font-size="13" font-weight="600">56 MB</text>
+<text x="460" y="456" font-size="13">GPUI</text>
+<rect x="542" y="442" width="207.0" height="19" rx="3" fill="#8c959f"/>
+<text x="755.0" y="456" font-size="13">78 MB  (1.4x)</text>
+<text x="460" y="482" font-size="13">WinUI</text>
+<rect x="542" y="468" width="230.0" height="19" rx="3" fill="#8c959f"/>
+<text x="778.0" y="482" font-size="13">87 MB  (1.6x)</text>
+<text x="20" y="518" font-size="14" font-weight="600">GPU memory, 10,000-row table</text>
+<text x="20" y="542" font-size="13" font-weight="600">windows-ui</text>
+<rect x="102" y="528" width="67.0" height="19" rx="3" fill="#0969da"/>
+<text x="175.0" y="542" font-size="13" font-weight="600">33 MB</text>
+<text x="20" y="568" font-size="13">GPUI</text>
+<rect x="102" y="554" width="100.0" height="19" rx="3" fill="#8c959f"/>
+<text x="208.0" y="568" font-size="13">50 MB  (1.5x)</text>
+<text x="20" y="594" font-size="13">WinUI</text>
+<rect x="102" y="580" width="230.0" height="19" rx="3" fill="#8c959f"/>
+<text x="338.0" y="594" font-size="13">115 MB  (3.5x)</text>
+<text x="460" y="518" font-size="14" font-weight="600">Idle CPU with a 20 MB document open</text>
+<text x="460" y="542" font-size="13" font-weight="600">windows-ui</text>
+<rect x="542" y="528" width="2.0" height="19" rx="3" fill="#0969da"/>
+<text x="550.0" y="542" font-size="13" font-weight="600">0.9%</text>
+<text x="460" y="568" font-size="13">GPUI</text>
+<rect x="542" y="554" width="125.0" height="19" rx="3" fill="#8c959f"/>
+<text x="673.0" y="568" font-size="13">53.6%  (57x)</text>
+<text x="460" y="594" font-size="13">WinUI</text>
+<rect x="542" y="580" width="230.0" height="19" rx="3" fill="#8c959f"/>
+<text x="778.0" y="594" font-size="13">98.7%  (106x)</text>
+<text x="20" y="630" font-size="14" font-weight="600">CPU time, 300 updates of a 1,250-cell grid</text>
+<text x="20" y="654" font-size="13" font-weight="600">windows-ui</text>
+<rect x="102" y="640" width="113.0" height="19" rx="3" fill="#0969da"/>
+<text x="221.0" y="654" font-size="13" font-weight="600">1.94 s</text>
+<text x="20" y="680" font-size="13">GPUI</text>
+<rect x="102" y="666" width="119.0" height="19" rx="3" fill="#8c959f"/>
+<text x="227.0" y="680" font-size="13">2.03 s</text>
+<text x="20" y="706" font-size="13">WinUI</text>
+<rect x="102" y="692" width="230.0" height="19" rx="3" fill="#8c959f"/>
+<text x="338.0" y="706" font-size="13">3.94 s  (2.0x)</text>
+<text x="460" y="630" font-size="14" font-weight="600">CPU time, 150 updates of 128 graphs</text>
+<text x="460" y="654" font-size="13" font-weight="600">windows-ui</text>
+<rect x="542" y="640" width="183.0" height="19" rx="3" fill="#0969da"/>
+<text x="731.0" y="654" font-size="13" font-weight="600">0.97 s</text>
+<text x="460" y="680" font-size="13">GPUI</text>
+<rect x="542" y="666" width="230.0" height="19" rx="3" fill="#8c959f"/>
+<text x="778.0" y="680" font-size="13">1.22 s  (1.3x)</text>
+<text x="460" y="706" font-size="13">WinUI</text>
+<rect x="542" y="692" width="206.0" height="19" rx="3" fill="#8c959f"/>
+<text x="754.0" y="706" font-size="13">1.09 s</text>
+</g></svg>

@@ -1,0 +1,1525 @@
+{
+  "schema": 6,
+  "status": "completed",
+  "condition": "quiet",
+  "notes": "",
+  "started_utc": "2026-12-17T12:14:35.4290170Z",
+  "applications": [
+    "windows-ui",
+    "reactor",
+    "gpui"
+  ],
+  "cases": [
+    {
+      "id": "grid-v2",
+      "workload": "grid",
+      "arguments": [],
+      "input": null,
+      "cells": 1250
+    },
+    {
+      "id": "graphs",
+      "workload": "graphs",
+      "arguments": [],
+      "input": null
+    },
+    {
+      "id": "table-10000",
+      "workload": "table",
+      "arguments": [
+        "--rows",
+        "10000"
+      ],
+      "input": null
+    },
+    {
+      "id": "editor-0-prose-5MB",
+      "workload": "editor",
+      "arguments": [
+        "\".\\fixtures\\scaling\\prose-5MB.txt\""
+      ],
+      "input": {
+        "sha256": "48394B01200DE4A3F06B044A6AD52CED674A7E51E9D1AB9E6EA21C53A0D05184",
+        "path": ".\\fixtures\\scaling\\prose-5MB.txt",
+        "bytes": 5242880
+      }
+    },
+    {
+      "id": "editor-1-prose-20MB",
+      "workload": "editor",
+      "arguments": [
+        "\".\\fixtures\\scaling\\prose-20MB.txt\""
+      ],
+      "input": {
+        "sha256": "B08B4D32A8D52174F11F63DC52AAE8A011A0FF2D7A13FC93CE65F80992944F44",
+        "path": ".\\fixtures\\scaling\\prose-20MB.txt",
+        "bytes": 20971520
+      }
+    }
+  ],
+  "measured_rounds": 3,
+  "warmup_rounds": 0,
+  "observation_seconds": 5,
+  "timeout_seconds": 180,
+  "observation_start": "after both the workload boundary and the first-five-second CPU sample",
+  "early_cpu_max_overshoot_ms": 100,
+  "foreground_policy": "quiet: one SetForegroundWindow request after visibility; no input injection or retries",
+  "command": "cd .; .\\compare.ps1 -Build -Run -Workload all -InputFile fixtures\\scaling\\prose-5MB.txt,fixtures\\scaling\\prose-20MB.txt -Condition quiet -Runs 3 2>&1 | Select-Object -Last 15\n",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "build_environment": [],
+  "os": "Microsoft Windows NT 10.0.26736.0",
+  "powershell": "7.7.1",
+  "logical_processors": 24,
+  "cpu": {
+    "status": "available",
+    "value": {
+      "Name": "12th Gen Intel(R) Core(TM) i9-12900K",
+      "NumberOfCores": 16,
+      "NumberOfLogicalProcessors": 24
+    },
+    "error": null
+  },
+  "memory": {
+    "status": "available",
+    "value": {
+      "TotalVisibleMemorySize": 66807268,
+      "FreePhysicalMemory": 35810016
+    },
+    "error": null
+  },
+  "gpu": {
+    "status": "available",
+    "value": [
+      {
+        "Name": "NVIDIA T1000 8GB",
+        "DriverVersion": "32.0.15.9579",
+        "CurrentHorizontalResolution": 3840,
+        "CurrentVerticalResolution": 2160,
+        "CurrentRefreshRate": 59
+      },
+      {
+        "Name": "Intel(R) UHD Graphics 770",
+        "DriverVersion": "31.0.101.5522",
+        "CurrentHorizontalResolution": null,
+        "CurrentVerticalResolution": null,
+        "CurrentRefreshRate": null
+      }
+    ],
+    "error": null
+  },
+  "theme": {
+    "status": "available",
+    "value": 0,
+    "error": null
+  },
+  "power_plan": {
+    "status": "available",
+    "value": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+    "error": null
+  },
+  "battery": {
+    "status": "available",
+    "value": null,
+    "error": null
+  },
+  "unsupported_metrics": [
+    "physical-display",
+    "GPU-execution",
+    "DWM-cost",
+    "established-idle"
+  ],
+  "probe": {
+    "input": {
+      "editor": "key 20",
+      "table": "wheel 10"
+    },
+    "settled": "first frame after which every frame matches the final one within 0.1% of pixels",
+    "method": "Desktop Duplication of the window client area; DWM present times, not physical display",
+    "input_phase": "after the memory and GPU reads, before close",
+    "capture_stops": "2 s after content settles, before the CPU observation where possible",
+    "response": "first presented frame after SendInput with at least 24 changed 4x4-filtered pixels"
+  },
+  "builds": [
+    {
+      "app": "windows-ui",
+      "command": [
+        "cargo",
+        "build",
+        "--locked",
+        "--release",
+        "--manifest-path",
+        "apps\\windows-ui\\Cargo.toml",
+        "--target-dir",
+        "apps\\windows-ui\\target",
+        "--bin",
+        "ui-grid",
+        "--bin",
+        "ui-graphs",
+        "--bin",
+        "ui-table",
+        "--bin",
+        "ui-editor"
+      ],
+      "elapsed_ms": 7885.0006,
+      "cache": "existing target, not a build benchmark"
+    },
+    {
+      "app": "reactor",
+      "command": [
+        "cargo",
+        "build",
+        "--locked",
+        "--release",
+        "--manifest-path",
+        "apps\\reactor\\Cargo.toml",
+        "--target-dir",
+        "apps\\reactor\\target",
+        "--bin",
+        "reactor-grid",
+        "--bin",
+        "reactor-graphs",
+        "--bin",
+        "reactor-table",
+        "--bin",
+        "reactor-editor"
+      ],
+      "elapsed_ms": 20027.5726,
+      "cache": "existing target, not a build benchmark"
+    },
+    {
+      "app": "gpui",
+      "command": [
+        "cargo",
+        "build",
+        "--locked",
+        "--release",
+        "--manifest-path",
+        "apps\\gpui\\Cargo.toml",
+        "--target-dir",
+        "apps\\gpui\\target",
+        "--bin",
+        "gpui-grid",
+        "--bin",
+        "gpui-graphs",
+        "--bin",
+        "gpui-table",
+        "--bin",
+        "gpui-editor"
+      ],
+      "elapsed_ms": 33166.4295,
+      "cache": "existing target, not a build benchmark"
+    }
+  ],
+  "binaries": [
+    {
+      "app": "windows-ui",
+      "sha256": "0A2DB6AA346AC96CE0DEF7BBAAB56FD9E1A7099079E23D74DD52C4AEF8183B65",
+      "file": "ui-editor.exe",
+      "bytes": 1097728
+    },
+    {
+      "app": "windows-ui",
+      "sha256": "8D0BC40E7623E49EF00AED06CD40DDC6849E21E62D9056BA25F377A423EA7490",
+      "file": "ui-graphs.exe",
+      "bytes": 1183232
+    },
+    {
+      "app": "windows-ui",
+      "sha256": "B0E21F1342C4D8AFBDB0E13FF0A4F5CE8C7A53D58A33C72C5DFED8950FCE5A13",
+      "file": "ui-grid.exe",
+      "bytes": 1170432
+    },
+    {
+      "app": "windows-ui",
+      "sha256": "5C9A11F3A6D618C22657C3C24F926F74A77CF75013E07E89AF3565BB8BF3D846",
+      "file": "ui-table.exe",
+      "bytes": 1148928
+    },
+    {
+      "app": "reactor",
+      "sha256": "5B13B65289197005846BEF49FB9530EA8F60DBA34E382EB3D6170C3B5069D16B",
+      "file": "CoreMessagingXP.dll",
+      "bytes": 1298240
+    },
+    {
+      "app": "reactor",
+      "sha256": "3B273C60724C1670F13E7835FE335479F2FD9D0554ACFBC6F12ABED88332D07A",
+      "file": "dcompi.dll",
+      "bytes": 3222320
+    },
+    {
+      "app": "reactor",
+      "sha256": "1B2283C3893BD833F6745B37FDB571E746F631D0EDFA67D77875E8B85DF3E8A6",
+      "file": "dwmcorei.dll",
+      "bytes": 3426096
+    },
+    {
+      "app": "reactor",
+      "sha256": "018EE5575C58749067DE3607C6C8EF7D5FBD481E8BDCDD89835D5A1AE179C0C6",
+      "file": "DwmSceneI.dll",
+      "bytes": 2679576
+    },
+    {
+      "app": "reactor",
+      "sha256": "8B7AEBA6400A730DDB7886922C80ED63A78FC131F6D37E575FF97A186EDEC575",
+      "file": "DWriteCore.dll",
+      "bytes": 3182360
+    },
+    {
+      "app": "reactor",
+      "sha256": "5251C88716B2A561F613EB6C09AEB58E48CA7B2009F0130B74D7CB637826F44A",
+      "file": "marshal.dll",
+      "bytes": 540464
+    },
+    {
+      "app": "reactor",
+      "sha256": "AEC1E3279FE1BF20DC69887DFDB4B892D7BCB44FCAEFAFB6F21EE27987C3FFA0",
+      "file": "Microsoft.DirectManipulation.dll",
+      "bytes": 568600
+    },
+    {
+      "app": "reactor",
+      "sha256": "72B6D3C3A0E1A82A4034464AAB7DDB498DF2CA927D812A6F0CFCD5E6E35FF769",
+      "file": "Microsoft.Graphics.Imaging.dll",
+      "bytes": 152368
+    },
+    {
+      "app": "reactor",
+      "sha256": "A93A5F526023F940254FD5EBEE1826319D86E00BA337CD6AA79FC9E2AB1A20C2",
+      "file": "Microsoft.InputStateManager.dll",
+      "bytes": 448792
+    },
+    {
+      "app": "reactor",
+      "sha256": "CA1A3C68C2474BEB2521D46A13F3C4A8BAD90AAEA394B43C67BBB6B31A23053D",
+      "file": "Microsoft.Internal.FrameworkUdk.dll",
+      "bytes": 440584
+    },
+    {
+      "app": "reactor",
+      "sha256": "BF1C4430C07DF9C65918C5D28CE544380B1E3FB133AA80E78E59CA1F5E0A096C",
+      "file": "Microsoft.UI.Composition.OSSupport.dll",
+      "bytes": 51992
+    },
+    {
+      "app": "reactor",
+      "sha256": "2CC185935221A2F7B34E28C0A7C6C7D138DA3162563AFDCA635D7C6723A5CC11",
+      "file": "Microsoft.UI.dll",
+      "bytes": 131368
+    },
+    {
+      "app": "reactor",
+      "sha256": "54DE94FFFD37905109A4B7BBC682C26BE04C3D917D21C0B43C99E46BDB960C46",
+      "file": "Microsoft.UI.Input.dll",
+      "bytes": 1509168
+    },
+    {
+      "app": "reactor",
+      "sha256": "8CE1AC219934413C8F80DA99C25BEAE225E204BA4173408CC655546505035365",
+      "file": "Microsoft.UI.pri",
+      "bytes": 101520
+    },
+    {
+      "app": "reactor",
+      "sha256": "AEE87D9B2FDB707C90B48323A52D696429F677F19999ABABC2E20889395BE501",
+      "file": "Microsoft.UI.Windowing.Core.dll",
+      "bytes": 621864
+    },
+    {
+      "app": "reactor",
+      "sha256": "6B5D9C0652CE622435C224B562479D6126BFD0B102EABA71F618EA403DFAF7CB",
+      "file": "Microsoft.UI.Windowing.dll",
+      "bytes": 670488
+    },
+    {
+      "app": "reactor",
+      "sha256": "727BC2E45886F26B81AE48002975803F71349B9C811068F3B4EC38CCE2B57BA7",
+      "file": "Microsoft.UI.Xaml.Controls.dll",
+      "bytes": 7446368
+    },
+    {
+      "app": "reactor",
+      "sha256": "C2E5BC7D667E01B6368FC0EC286BECE6947C09630C47D668BF0FF24BB5818CDE",
+      "file": "Microsoft.UI.Xaml.Controls.pri",
+      "bytes": 2278400
+    },
+    {
+      "app": "reactor",
+      "sha256": "3FEB212DD3255F8B977F71197E692E4A4EF5D515EAFC9C8B3CAC49936783AA4B",
+      "file": "Microsoft.ui.xaml.dll",
+      "bytes": 15191392
+    },
+    {
+      "app": "reactor",
+      "sha256": "5480B58B778DE7E90D3C05EE54CD4F0E578CE51714F57D7D8408546DF76B2B43",
+      "file": "Microsoft.UI.Xaml.Internal.dll",
+      "bytes": 893240
+    },
+    {
+      "app": "reactor",
+      "sha256": "B06299B9366DE83B439B0DF79E40C8D21CE87F1CD6AE67E1DEDB13144EE8F24C",
+      "file": "Microsoft.UI.Xaml.Phone.dll",
+      "bytes": 1093944
+    },
+    {
+      "app": "reactor",
+      "sha256": "DFCE94901D1E2F77B5355D97307F27A8F4302D76E6FDD5233E2D1568A20A7EDD",
+      "file": "Microsoft.ui.xaml.resources.19h1.dll",
+      "bytes": 1120568
+    },
+    {
+      "app": "reactor",
+      "sha256": "405DB5CD1D6F01F79615D7A050FD5944C8B9A501F7A9B2E29B4FFA0C6EDF2955",
+      "file": "Microsoft.ui.xaml.resources.common.dll",
+      "bytes": 55096
+    },
+    {
+      "app": "reactor",
+      "sha256": "09EB29EE95C89D9E8C5B26BAE58939C95AEC5AE195394ECD4C6C1728296C3D4A",
+      "file": "Microsoft.Web.WebView2.Core.dll",
+      "bytes": 855392
+    },
+    {
+      "app": "reactor",
+      "sha256": "EE6586D2ABEF3D52648A10430C9E33EB9C1A165C9E5EE29C3F859B6CF8113E9D",
+      "file": "Microsoft.Windows.ApplicationModel.Resources.dll",
+      "bytes": 158008
+    },
+    {
+      "app": "reactor",
+      "sha256": "EC2BA8F8121F3F790F74E96E4085B792BD3A796EC23F74FE82236B39B663D0DB",
+      "file": "Microsoft.WindowsAppRuntime.dll",
+      "bytes": 2639672
+    },
+    {
+      "app": "reactor",
+      "sha256": "0EC8D17E6CE296BA51AA539F8F3FC1B93B8BB53C20C82BA440F07E5CD1CE081E",
+      "file": "Microsoft.WindowsAppRuntime.pri",
+      "bytes": 11296
+    },
+    {
+      "app": "reactor",
+      "sha256": "B9210F791A586ACB19B13ED81722FD27F0AB6F5A56B9B58B4C0D442B329244F1",
+      "file": "MRM.dll",
+      "bytes": 290104
+    },
+    {
+      "app": "reactor",
+      "sha256": "A1B7B498C752262E10CB17B64060ABF59AA8A776D73F875F3EC5931873A4D55F",
+      "file": "reactor-editor.exe",
+      "bytes": 3023360
+    },
+    {
+      "app": "reactor",
+      "sha256": "1F526BF82780BC13279F61B083CF615C169FF3E5A5BF8517E444E9822D9A29B3",
+      "file": "reactor-graphs.exe",
+      "bytes": 3147776
+    },
+    {
+      "app": "reactor",
+      "sha256": "F6F379D3D06F31E8FFE82DAE48DF13D52934FBE63319C85B04872642596D5615",
+      "file": "reactor-grid.exe",
+      "bytes": 3102720
+    },
+    {
+      "app": "reactor",
+      "sha256": "A8C7161D69D0F1E8BC38CC05DD8454493A001C7CDB14A8A752C8F9380FC0C680",
+      "file": "reactor-table.exe",
+      "bytes": 3085824
+    },
+    {
+      "app": "reactor",
+      "sha256": "99C3C32388761553A91B554759D5D3F61C91FA6332534BB536470750B41E382D",
+      "file": "resources.pri",
+      "bytes": 2362544
+    },
+    {
+      "app": "reactor",
+      "sha256": "88698E07A4E840FC23F71637A4C5B0CD559FFA15F26C7C62E7FE60834D4888FA",
+      "file": "SessionHandleIPCProxyStub.dll",
+      "bytes": 38704
+    },
+    {
+      "app": "reactor",
+      "sha256": "55AE576DC3B18374F7055B314799C0FD0B386E9C2B94F3FBD95F5EF478D5296D",
+      "file": "WinUIEdit.dll",
+      "bytes": 3360608
+    },
+    {
+      "app": "reactor",
+      "sha256": "EB4F695CE8E994EA1BB113753C41587FD84C0523B919B92DDA6C751D00510F9D",
+      "file": "wuceffectsi.dll",
+      "bytes": 498968
+    },
+    {
+      "app": "reactor",
+      "sha256": "C0CFFF6F978583BF7599E16CC811A777B9B5A801CEA91FAF20F7D6F094CC0B93",
+      "file": "af-ZA\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 26424
+    },
+    {
+      "app": "reactor",
+      "sha256": "4D0A762BF0676513A12438A8F2A42BDE062083F47ABF96943EC24EEED44C6990",
+      "file": "af-ZA\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "F87AD19AF4E221E5533EA573089715FC3A93B096DAC4D089AA9F1C828A5FA7E5",
+      "file": "am-ET\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 23864
+    },
+    {
+      "app": "reactor",
+      "sha256": "B67889B6265DF7963FCA20458181F18A88EE4E3E4A0F9F785039ADA50B6CBD19",
+      "file": "am-ET\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 13624
+    },
+    {
+      "app": "reactor",
+      "sha256": "BF885AE9954302A4CCAFFB51F8B6927C40E7DACA7C3C7C154F6EDB0C9454AF24",
+      "file": "ar-SA\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 26936
+    },
+    {
+      "app": "reactor",
+      "sha256": "A620E0E39EF702BAA963C8BE765AA6A23A7190D09BEF7B7809D9A3FD38305BDD",
+      "file": "ar-SA\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "D202CF446DF6577C1C9C00088BF1246F2AFBBB8646CF822AAEE75A01A218A057",
+      "file": "as-IN\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 26424
+    },
+    {
+      "app": "reactor",
+      "sha256": "61781E5D97B2C6D0208AB8C0A92F5ABFAF738FB9D27E293DF7B01F4A5404079F",
+      "file": "as-IN\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14176
+    },
+    {
+      "app": "reactor",
+      "sha256": "6D8341EB4DB6EDD0247856F5F67A84C346432B69F97CBF7A86E0443AA537AE0D",
+      "file": "az-Latn-AZ\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 26976
+    },
+    {
+      "app": "reactor",
+      "sha256": "7EC04ABC8A97E3083F27AAD44385490872B2B1630C1BB49DABAEF76B23AE4604",
+      "file": "az-Latn-AZ\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "F06BB94D4DD06BC7103C77EE9F0CB699630B61F61BA67CF2778C6B02E904D12C",
+      "file": "bg-BG\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 28472
+    },
+    {
+      "app": "reactor",
+      "sha256": "F09F8CC8DE255E0F55634CCE7733EC7F568985162CB27DD8E28554FDEBDFA356",
+      "file": "bg-BG\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "07080B5D4CF9D7B858A2D8DED45F91C9640E89397933DE5A2D052EDC8DE2595B",
+      "file": "bn-IN\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 26936
+    },
+    {
+      "app": "reactor",
+      "sha256": "3C2AD0B42013CFD57F3BDBE82D5A2E78A8D25FD7EF339EF44367E7AC7C258940",
+      "file": "bn-IN\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14176
+    },
+    {
+      "app": "reactor",
+      "sha256": "C9B7D43E5BFB1F671E783D258BC43AE21342B145EA94BFEF3BDCCC02AAFCE461",
+      "file": "bs-Latn-BA\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 27448
+    },
+    {
+      "app": "reactor",
+      "sha256": "54E634B2611FEBD28EE14889819C7C21CC56F52D7FBAB0DBE422A4D56A9A78F2",
+      "file": "bs-Latn-BA\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "7265C3F7C436D04AF6C5174F4C2FAA6209A4D13E7903B6E8FC9957E1241BBEE7",
+      "file": "ca-ES\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 28000
+    },
+    {
+      "app": "reactor",
+      "sha256": "588645D7D6E2909E955AC6BB1DE2846BDA3C450F5C867EFDCD16A38467D95E33",
+      "file": "ca-ES\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14176
+    },
+    {
+      "app": "reactor",
+      "sha256": "E94D069F0150068A6D0A359B8DF333DCF682F5C83DDABEF80DFD10824064713F",
+      "file": "ca-Es-VALENCIA\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 27960
+    },
+    {
+      "app": "reactor",
+      "sha256": "6185888273428DEEAFD2C03FB961058406525A60201DC476EC8CA03A77EBFA14",
+      "file": "ca-Es-VALENCIA\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14176
+    },
+    {
+      "app": "reactor",
+      "sha256": "5BBB4B86B9B65B6B51AD9AB9C9F23BB5713EC7162D16C837C9B21CA11D976D64",
+      "file": "cs-CZ\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 26976
+    },
+    {
+      "app": "reactor",
+      "sha256": "C95D0DB63186E8270BC6F5A8A4E574CD012ED31319C53F938FC3AFC821F161D5",
+      "file": "cs-CZ\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14176
+    },
+    {
+      "app": "reactor",
+      "sha256": "F9A79B4422F450E3F112919474DD3ACA3CB23C8772750CDBDDE0D6BFE4C90789",
+      "file": "cy-GB\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 26976
+    },
+    {
+      "app": "reactor",
+      "sha256": "97CCB928A3FD243C428FDB154C3DA288BDADD723302DE792BF521122E56FD84F",
+      "file": "cy-GB\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "469E40B20FB8028D525EC35788D3812C6026004DACD15B2C53A230094BBE30AF",
+      "file": "da-DK\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 26424
+    },
+    {
+      "app": "reactor",
+      "sha256": "CA93015D5FE4DD8E38BB856347F5064D90B1AAD3289169F3DCBF833398531CC0",
+      "file": "da-DK\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "9E4C3D804376C3C169AFE72D19DAB749B02157E045D70A3A8437D844D1270CBC",
+      "file": "de-DE\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 27488
+    },
+    {
+      "app": "reactor",
+      "sha256": "B177C2558EF253256934D28B2AF7439752570DC583563A8CA56125FAA655C4D5",
+      "file": "de-DE\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "ADCD31A519EBF8C23759B357A5CB7A7C3948798D14FB59688C5E45ABE297FD1F",
+      "file": "el-GR\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 28512
+    },
+    {
+      "app": "reactor",
+      "sha256": "20AF24F57F04B90E9DB4CE5CD3B24C5A54E0C2F8866FF93E76767E715EE2E047",
+      "file": "el-GR\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14176
+    },
+    {
+      "app": "reactor",
+      "sha256": "879F5AEE417A98B876EA4B934CC5053E23070C413F16A308878745B2A0F8B3FA",
+      "file": "en-GB\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 25400
+    },
+    {
+      "app": "reactor",
+      "sha256": "9B4AC9EAD66647CB30751DE840507FDBA1EE970240DE44FEEDB3FB7305A4D85A",
+      "file": "en-GB\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "89AD977D8875C192F4EE2ED64BBED12CE54C2986768BB7769C1A4A3CE4BA5679",
+      "file": "en-us\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 25952
+    },
+    {
+      "app": "reactor",
+      "sha256": "C47FE80B5811F62DFF2A97F05242EFE7F699662678C4F73E47BC122E5B162B6F",
+      "file": "en-us\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "8EBD27A5FC0C2CD50D43EAD793F3DC1346BFF0C37CB04BFF8E593068D199BE1B",
+      "file": "es-ES\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 27960
+    },
+    {
+      "app": "reactor",
+      "sha256": "270EDE3DF52D7B8554402C681FF5AAC2549FA721F9B64CBB3012769F9BC9FCE4",
+      "file": "es-ES\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "88E62CC1A189FC879CB1AEB6D444309E0F524D72ACC09E1BCA8B527E7CE170BF",
+      "file": "es-MX\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 27960
+    },
+    {
+      "app": "reactor",
+      "sha256": "077C1FB342DE65A560093EFDBD10A30C8CA345A232E20DEC33B458989700BF65",
+      "file": "es-MX\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14176
+    },
+    {
+      "app": "reactor",
+      "sha256": "D07FAB1EFC97D34E14F87271631320D12B8891995C217EA308EE1FA2B7078BC2",
+      "file": "et-EE\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 26976
+    },
+    {
+      "app": "reactor",
+      "sha256": "1FD70B42784E12AB7A2009C0A679A91835CEE015772D7F62420892D62A4037EE",
+      "file": "et-EE\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "6ACABB8EDD4D3750757EAB4099CDF36BDF05DBBD4EE8D56306AC0818963AB1E5",
+      "file": "eu-ES\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 28512
+    },
+    {
+      "app": "reactor",
+      "sha256": "0BE1EBCFC38DF36B6E03B6FA04D7786E5AD2F7767EF9725EACD62D3C5C5D3551",
+      "file": "eu-ES\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14176
+    },
+    {
+      "app": "reactor",
+      "sha256": "325B3883E3B41546866DFEBFECA97E78795428F2CD44E69013E9A3B0600F40FF",
+      "file": "fa-IR\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 26936
+    },
+    {
+      "app": "reactor",
+      "sha256": "D6E429D3A0DB1B91356397E4EBEC1B8F7CE4363355E5A385DE626BDC404228AE",
+      "file": "fa-IR\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14176
+    },
+    {
+      "app": "reactor",
+      "sha256": "DBB847475DD3E0E9FF6B9BAC793668C817A72ECA5A62E62E7AD19959CD68A74F",
+      "file": "fi-FI\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 27448
+    },
+    {
+      "app": "reactor",
+      "sha256": "DBE389AB43C53DBA52CB150876158D914DCBC78915DECA63C451A3C5246C6EDD",
+      "file": "fi-FI\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "95481B49AE03AFD53DD41BC5C13420722BEE782251F321D923696372F444B813",
+      "file": "fil-PH\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 27488
+    },
+    {
+      "app": "reactor",
+      "sha256": "3F4BFD8D1C584049ADAD37504F7609BA853707D2E4F27B92831AD88A1D940489",
+      "file": "fil-PH\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14176
+    },
+    {
+      "app": "reactor",
+      "sha256": "7343369C27030D2D7F6A6E2CBF671CF8B57FF289E53778426B1EE6D3575627CE",
+      "file": "fr-CA\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 27960
+    },
+    {
+      "app": "reactor",
+      "sha256": "FEE992F4FF48C7030E14C9EBE263BC9E14236BE378D11E6395BC0A59ACB001B5",
+      "file": "fr-CA\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "B26765FA24A3561DDD4AD7912EFE6A55C88C01AC08B1EFB348D57E96EBB0A0A0",
+      "file": "fr-FR\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 28000
+    },
+    {
+      "app": "reactor",
+      "sha256": "2A30B671545AF156E191A69C8200F664A4145CF049DBBC82B9F3888DDFD2C014",
+      "file": "fr-FR\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "E934154111B062406C5EB7CC194099EC041A552FEB046FD692715C941E997E2C",
+      "file": "ga-IE\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 27448
+    },
+    {
+      "app": "reactor",
+      "sha256": "EB1B2943D6EE374C7D9A87F9C40D8CF2240DF508E3248C8B041C583BFA498DFA",
+      "file": "ga-IE\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "3F8499E9F207BEFCBF55747F433E0207AB5334BA83865BAC7D2099D707BC9274",
+      "file": "gd-gb\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 28472
+    },
+    {
+      "app": "reactor",
+      "sha256": "9A788BA0C646101C92D3126C24CF435A37F4EBB1417410BFD54BF683CBCAF5F8",
+      "file": "gd-gb\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "D65CF5AF52437352B28FE51DB15554B6C3314F9BA0093EB8912FD27B416C9CC5",
+      "file": "gl-ES\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 28000
+    },
+    {
+      "app": "reactor",
+      "sha256": "1783AC76E4D6AF3401C0CC4899B73DEB2EA97DB9F2CDD5680B7B26FA3BFBEB9D",
+      "file": "gl-ES\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "4A9DC51E7D7D24AC43EFD0D7F028F0E99AEB672C56DBE1B34684497880927AE4",
+      "file": "gu-IN\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 25952
+    },
+    {
+      "app": "reactor",
+      "sha256": "D409ABC4EEEF10CB19F7C7B919BC4CD328A2A2B0287F0EDCFCD2EA5A7308A7B0",
+      "file": "gu-IN\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "9485E3EE3855AD14E4A116EE7132F33FA2654DD17248963CB088DD8641156199",
+      "file": "he-IL\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 25952
+    },
+    {
+      "app": "reactor",
+      "sha256": "40D012DCF394B3C7AE372983317C5D89D1E2BBB6B040BC198BA3A210562AD01C",
+      "file": "he-IL\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 13624
+    },
+    {
+      "app": "reactor",
+      "sha256": "DD096295A72F96E34BAE6FB8B9CA39A99D52C12A4D7C1B9562A4361802FC7C87",
+      "file": "hi-IN\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 26464
+    },
+    {
+      "app": "reactor",
+      "sha256": "22C8CB5575A50B21B1427473624921323A869251B3AB3DA646682034C970E0B6",
+      "file": "hi-IN\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14176
+    },
+    {
+      "app": "reactor",
+      "sha256": "5CEA3388106D7EEA219A408E6592FC52106AE79A43B3E955A82E75BD3B4EC428",
+      "file": "hr-HR\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 27448
+    },
+    {
+      "app": "reactor",
+      "sha256": "114491432F16010A86E38763B12922DE966755A499F96D354A2E921E27E35BB7",
+      "file": "hr-HR\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "D4660F2ACC4A361FE84B7AADDD7A900BD9CE372C30D19FD8A0E3CFF4C1D1E28D",
+      "file": "hu-HU\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 27488
+    },
+    {
+      "app": "reactor",
+      "sha256": "76C7D1798C9F8B3B3F426C1AA995C5537A0A80D575B33E6FB63B7A07FB94B9F4",
+      "file": "hu-HU\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "1910B2BF00DBEB8CB0A18FC2AFC62FC1C508EA79C60BC35325BE30057643A5FA",
+      "file": "hy-AM\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 27448
+    },
+    {
+      "app": "reactor",
+      "sha256": "118163FCF1F644795D904DED95F60C052D4507E8604631298686BE7631CD29DF",
+      "file": "hy-AM\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "94DD4C6C9610B3A6CC0EE4D84F6797E0219C36437B09353F18CFBD7AE1AAC5A5",
+      "file": "id-ID\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 26976
+    },
+    {
+      "app": "reactor",
+      "sha256": "4A8BDFF14B64F1157ED4DDC5996E7F8745CED2C36AB2FE1326B160D53D74D214",
+      "file": "id-ID\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "82D290896087D4999B3AF2A8E268833D7AA8742F2C53CC3D9498DAA5342F2E8A",
+      "file": "is-IS\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 26424
+    },
+    {
+      "app": "reactor",
+      "sha256": "44E8369BAD4A4A7690169AF9CD8F439FD71BF68912A813C00A1C6C10EF946830",
+      "file": "is-IS\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "62E90D10C93716959D42686B3745BD816EEBC1D6F1FD0884E94F49B5CD154FEF",
+      "file": "it-IT\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 27960
+    },
+    {
+      "app": "reactor",
+      "sha256": "BC82E1F3622E826BBC23EC34A3A1B1C99DDCCE8D2BFB0078E78E23685A44EC3C",
+      "file": "it-IT\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "9D0FECC6A8F44E751DB9A25F436C63E0042B4D6916348F1D3EF789895284DEA0",
+      "file": "ja-JP\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 22840
+    },
+    {
+      "app": "reactor",
+      "sha256": "FC4199E9EA8EE28AC82E26C2545F373931E4BC380DC5815287E99CC89AA188B7",
+      "file": "ja-JP\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 13624
+    },
+    {
+      "app": "reactor",
+      "sha256": "16CB2A272C077B83FBF9E62F7CECD2FA25B6B1300A2917890471265004DDDAB8",
+      "file": "ka-GE\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 27488
+    },
+    {
+      "app": "reactor",
+      "sha256": "B8022765020C9B40970809ED9961B4F338EC3CA715550F3F946481DB01ECA6BA",
+      "file": "ka-GE\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "D950AED95EC095A1F28D3791F26835C53B1EF7E86435D47DC79FBB515089736E",
+      "file": "kk-KZ\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 27448
+    },
+    {
+      "app": "reactor",
+      "sha256": "B8650516788397EBADD68AC2FC64489C2C142DA0958A59A8477FDE2AFFC77FFF",
+      "file": "kk-KZ\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "099C86EDA004A0CE163C34E0F0C8AF838404442A8D0758C48E201703537EF953",
+      "file": "km-KH\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 26424
+    },
+    {
+      "app": "reactor",
+      "sha256": "3D4E2580876656813D5213F302E315500FDCD4D522654B80023E5E1BCE59B1DD",
+      "file": "km-KH\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "5642A9CBCE1715106694864E71757FD0372948470BA4972D47BBF0C266E61DF8",
+      "file": "kn-IN\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 26936
+    },
+    {
+      "app": "reactor",
+      "sha256": "CBD7298743C97A5867CC8CA6BEE28950637BEF4C55644F4803C8DA4CDF5AA4FF",
+      "file": "kn-IN\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "90300B813293FE606712581E937D8E0E9DFEB0A9AFFD3ABF7FD8B4C5BF96DD79",
+      "file": "ko-KR\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 22368
+    },
+    {
+      "app": "reactor",
+      "sha256": "65B6FD498D6C1D94813AC58672B90D903A3D2EF6B1A177F6B384AA8134C1D493",
+      "file": "ko-KR\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 13664
+    },
+    {
+      "app": "reactor",
+      "sha256": "AA52D1CF3984F203927CF2DAA0FCDE47111225E0028C21ABE282C88A318E2CAE",
+      "file": "kok-IN\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 26464
+    },
+    {
+      "app": "reactor",
+      "sha256": "EB8C574B3F6F547D44032FF170EE35E3576CA924C1C0861E119540C086054763",
+      "file": "kok-IN\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14176
+    },
+    {
+      "app": "reactor",
+      "sha256": "539607C941778A0896BF50203FDE7FA6608D4C3EA713F741018922369AC94668",
+      "file": "lb-LU\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 27448
+    },
+    {
+      "app": "reactor",
+      "sha256": "820D5CA07A28FEECE8B3B7A2075B0FE447D200C65D1C134D7F9DEE0199A8AAD5",
+      "file": "lb-LU\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14176
+    },
+    {
+      "app": "reactor",
+      "sha256": "1E24F4766431A0D94BA295D06ECEF372D1C46B90478BEFC4CF13F1DA769A1598",
+      "file": "lo-LA\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 25912
+    },
+    {
+      "app": "reactor",
+      "sha256": "EED91053B7C888D927143A4C6BEE61B82615E367941275408202B4C36803F4E3",
+      "file": "lo-LA\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "848A61F6917523ED881E6EA7D0B85E2E998BB57D011105BFAA60942087E1AEB8",
+      "file": "lt-LT\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 27960
+    },
+    {
+      "app": "reactor",
+      "sha256": "D3E4ED37E0B0D7E8C4665B8A5D146F500279138CA07ECED0CC0EE9DA7F5EA240",
+      "file": "lt-LT\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "111C076065C3046D0321FAFBFA73758443D1F26E9DECB568DB84D5347DE2B66A",
+      "file": "lv-LV\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 26936
+    },
+    {
+      "app": "reactor",
+      "sha256": "4C4A82ECE9601A034CE1D70389C4C81EEC7840534242D8488A8449692D32DA15",
+      "file": "lv-LV\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "E86DD06A96DE4231BA89BFB80490485A72BDD83C44B1A795CA3A382D4934357B",
+      "file": "mi-NZ\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 26936
+    },
+    {
+      "app": "reactor",
+      "sha256": "443D69E85D3139B9667EBF685CDF77C49F969D6195902246761D04A536997C35",
+      "file": "mi-NZ\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "1C48985F80BF626FABE1B7E2BE7D7C53C271C5F75F5800EBA47587505D73F99D",
+      "file": "Microsoft.UI.Xaml\\Assets\\map.html",
+      "bytes": 32558
+    },
+    {
+      "app": "reactor",
+      "sha256": "4F2AA94A2E345A32DAE689176B86C644BEF87081FF9DAEF8C77417731862031B",
+      "file": "Microsoft.UI.Xaml\\Assets\\NoiseAsset_256x256_PNG.png",
+      "bytes": 3241
+    },
+    {
+      "app": "reactor",
+      "sha256": "3963706F06A1A4B2F3157D8B9EC3941DF8FE9FDE57E949C410D3DD933EA9B321",
+      "file": "mk-MK\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 27488
+    },
+    {
+      "app": "reactor",
+      "sha256": "18E62E4D9901197EC440AA0A6B9FCFA880C58C9027CF5ADC72DD6CBABB941966",
+      "file": "mk-MK\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14176
+    },
+    {
+      "app": "reactor",
+      "sha256": "EE86690C2F2B2D35CAAA9B6A08B3A63F6010B43AB354A360100CCA76C74AA8B6",
+      "file": "ml-IN\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 28984
+    },
+    {
+      "app": "reactor",
+      "sha256": "B97B1F7834429A49CB43FF6856B5F491CF44A8CBB0FF6A35937281A539F442CF",
+      "file": "ml-IN\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "8481EECC3B6EF38F50411872781F96F1228C2019CA5053DBFE35AA28659A2422",
+      "file": "mr-IN\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 26424
+    },
+    {
+      "app": "reactor",
+      "sha256": "A030601661D63504FAE569BDD0278970BE5DE1F04629AF83CBB8231D3323CD78",
+      "file": "mr-IN\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "B09D946F18BE14D2B84DEA36843AEEB88FA2DB752011D467DE97D2A30224ECE0",
+      "file": "ms-MY\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 26936
+    },
+    {
+      "app": "reactor",
+      "sha256": "72B43E9BEEDE593762D13F738C5BB1B6C586D3CF7A9613B1965EE0E7BA605263",
+      "file": "ms-MY\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "3DE02F7240D7956E4C793F446D98F68D4BEE5B9E6C1B125420B316B12FC85370",
+      "file": "mt-MT\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 27488
+    },
+    {
+      "app": "reactor",
+      "sha256": "8A23860B93A6235DC4DCFBF21785EBCCC31D10F17FD42B18F9C9E332E896C31D",
+      "file": "mt-MT\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "B6B02AE8CAF19B1CA4A8DE03901F9F126C4E322CB6307F44106458F83A81E9AF",
+      "file": "nb-NO\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 25952
+    },
+    {
+      "app": "reactor",
+      "sha256": "9209AB007A9ED46551201F2DEDF3069482F44A9AF3AB989CC4A8620CB09286A3",
+      "file": "nb-NO\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "93FCD91E636036ADE8C74291F7BA3208E444445E85DB8119D3732114B4B59646",
+      "file": "ne-NP\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 26976
+    },
+    {
+      "app": "reactor",
+      "sha256": "49110A21403C1154E6DA1D88A8FD74635271E2535DA1EE0A3AC464CB916B1271",
+      "file": "ne-NP\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "AB231150EB193E764CBCE9EFC9DAF4CF74475D6C23C5FE950797BD19973C2B61",
+      "file": "nl-NL\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 27488
+    },
+    {
+      "app": "reactor",
+      "sha256": "A8E43E2A411171403EF2D127117883EB0B445C0D7C0ADC937DC2EEBD70FDFB86",
+      "file": "nl-NL\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "0DF10FDA33BC9620DD88806583B68E0BC90382CCBBB6171B3FFDE87D6A97C427",
+      "file": "nn-NO\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 25912
+    },
+    {
+      "app": "reactor",
+      "sha256": "810596C97720B0F695EB5B5C61E51D6C4EBD8E8295894F43374EFB7C61ACEE4B",
+      "file": "nn-NO\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "069A2E55529560D1135793E11D58419A5AA5234CC2C0863BDF3AF6882C275AF0",
+      "file": "or-IN\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 26936
+    },
+    {
+      "app": "reactor",
+      "sha256": "E338D4212D4AAE82145A07364AF4D62F420AECC56CB00630E9F8BC5309D18E70",
+      "file": "or-IN\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "88245B83352ED58DE3CE929A20B90F7304F16B923D93C85BDECB47380089C22D",
+      "file": "pa-IN\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 25912
+    },
+    {
+      "app": "reactor",
+      "sha256": "B05A8945FD7F063CDCECAD60D6D4601CD70F8B73CD4BBD6F5EE1097218F96BF0",
+      "file": "pa-IN\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 13624
+    },
+    {
+      "app": "reactor",
+      "sha256": "5A38F00AF0CF4568450AD80FE38D578AC8B25D24930C4089BE9819FD35582E5D",
+      "file": "pl-PL\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 27960
+    },
+    {
+      "app": "reactor",
+      "sha256": "F0FCCC08563BD0D3865FCD6A260171AE878617A7D8639A8CF2A5DA6746FD4E56",
+      "file": "pl-PL\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14176
+    },
+    {
+      "app": "reactor",
+      "sha256": "81CDD718581BAF33BB7200AF56DDDBFCF9D2BF4449F84905F5078649A55A52AC",
+      "file": "pt-BR\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 27448
+    },
+    {
+      "app": "reactor",
+      "sha256": "BE40D79A8B5AFA2B03BACFBE6A2B6876F439379F064D004BE1379F7D54B3982A",
+      "file": "pt-BR\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14176
+    },
+    {
+      "app": "reactor",
+      "sha256": "2CD7870CDD4136C4F6B884C6BEF54CFDC5421EBB7E4F4B780FC6B8DF81ED1BE0",
+      "file": "pt-PT\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 27488
+    },
+    {
+      "app": "reactor",
+      "sha256": "AE060491BCD0E60289618908D3A0ABDFAA97B86FC1E8849B1B82FD80E46C5492",
+      "file": "pt-PT\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "467E8F719DF23F2E73E799EAA005276F2EA4B86637491076402A6514B6D68749",
+      "file": "quz-PE\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 27960
+    },
+    {
+      "app": "reactor",
+      "sha256": "B2B1D96E0AB0F064944DA4F47768EF0A2307058932D59937BF2EE42F22784CAC",
+      "file": "quz-PE\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14176
+    },
+    {
+      "app": "reactor",
+      "sha256": "A9703A928B516EC14DED7A4E30244DD065AD153A21EF2C4C47B551954BBE604E",
+      "file": "ro-RO\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 27448
+    },
+    {
+      "app": "reactor",
+      "sha256": "02A46F87137A40C225DD6CFEC17144E3F036E66557B5BF67BBDBDFC7D80520DC",
+      "file": "ro-RO\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14176
+    },
+    {
+      "app": "reactor",
+      "sha256": "6AC104EFDF05C1E7BC4F6D71EE383B91B110FC680349C51BAB927783312640A9",
+      "file": "ru-RU\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 28984
+    },
+    {
+      "app": "reactor",
+      "sha256": "674BCCFDE4EF91A2EE540B50B18766B8FEBCAD169AEA799B079DC194EF08AAF7",
+      "file": "ru-RU\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "1DD57F7A8B2F1F8F51B4CDD3F6980811EB46BBFD5A41E6CED9DF736C52589EEB",
+      "file": "sk-SK\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 28000
+    },
+    {
+      "app": "reactor",
+      "sha256": "1650CF188F36FEC741425903414D697F40F6BB8A2B058C22797BDDDCB2D1A79D",
+      "file": "sk-SK\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "0F60D20452407318134875354513BA8BD2EB4534F7C00FB85C16CDFD6AB86D4C",
+      "file": "sl-SI\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 27488
+    },
+    {
+      "app": "reactor",
+      "sha256": "CE1418F98B5783F5FA8364B63550C0525F8C9F564F52F00A898B862728CC16AF",
+      "file": "sl-SI\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "53C36812EE37A55C0ED96EFD34B877713C95AAFEE795FEF7F56329CBA24323B0",
+      "file": "sq-AL\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 27960
+    },
+    {
+      "app": "reactor",
+      "sha256": "19FE05D560DFE6A8E9327A4614D22B46DC1979D3E1830B3FED70449BE8542534",
+      "file": "sq-AL\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14176
+    },
+    {
+      "app": "reactor",
+      "sha256": "F205B46BABE748675503B06C38832FE98D8EB3FA6BD21505DD27006EAE9FB547",
+      "file": "sr-Cyrl-BA\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 27488
+    },
+    {
+      "app": "reactor",
+      "sha256": "62FCDE3A70A9ED5785E901BF8C9778B26A673DE21F16A116A168FB1E2E37591F",
+      "file": "sr-Cyrl-BA\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "536002CB68AE388741C7E5633EC825C37B95CB21EE250E0D247225AC1951049C",
+      "file": "sr-Cyrl-RS\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 27488
+    },
+    {
+      "app": "reactor",
+      "sha256": "9D1AFBEDE679CC33FD02D6D364D16C422880CC9DD0EC76042015891D4244EDC5",
+      "file": "sr-Cyrl-RS\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14176
+    },
+    {
+      "app": "reactor",
+      "sha256": "DF23BB6CFC11E4BE95E223A45D2534F7FDBAFED7CD7FB0DBE230BFD3513AD4F9",
+      "file": "sr-Latn-RS\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 27488
+    },
+    {
+      "app": "reactor",
+      "sha256": "5C65B984B0E74F235307ECF899D818082BB5AC89FBEAE2EE85C0BD003773F801",
+      "file": "sr-Latn-RS\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "57B54313D731B2B905E863D31AEECC7158E6AD9298737970B5870D563E8C7B4A",
+      "file": "sv-SE\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 26424
+    },
+    {
+      "app": "reactor",
+      "sha256": "EDE429C7684F4E37B62636689D9977C943E2027C907A2AE246E8EF3FF10C6514",
+      "file": "sv-SE\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "EFEE0906BDC2B4B9D1B850089B94A3A9A4A52ED64D2323BA42EA28C4AA73017E",
+      "file": "ta-IN\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 27960
+    },
+    {
+      "app": "reactor",
+      "sha256": "4E24B9E1AD6F5A8F34726F9B6255C8BBAFEF5A4E45FBDF1F90FBA4DCD1210F28",
+      "file": "ta-IN\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "49CD22AB49B42A3EC219D9A31353351598AC38132B6275CD0F7C6A7F2B302955",
+      "file": "te-IN\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 27448
+    },
+    {
+      "app": "reactor",
+      "sha256": "9594804B9497BEAF55321191E379041632245AC1315221C7CC04F04644DF19E3",
+      "file": "te-IN\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "AA90545E83081F4947674E098C7F7EAE9A4ACB53E75B335FD793074E46EAC179",
+      "file": "th-TH\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 25912
+    },
+    {
+      "app": "reactor",
+      "sha256": "DEC756D1A9C6B750F3CC4BA4EFC28F40BD69D36ED618CAA68BA54CB47CF53473",
+      "file": "th-TH\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "E2AC7BBA2026EA959C9CBE50A8031932FC798E18EA041A352ED6B8442C15558D",
+      "file": "tr-TR\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 26424
+    },
+    {
+      "app": "reactor",
+      "sha256": "C7FCFD0CD19B9701A5F318B8D03F21513CE1F8A20EEB82A824D18B97C754E036",
+      "file": "tr-TR\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "77EC3935E0EA2761DF9C41F4DD5011D21FB96B858EDDDDB5F3DE6F8CFA8D8FD9",
+      "file": "tt-RU\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 26936
+    },
+    {
+      "app": "reactor",
+      "sha256": "BF27519CA8DC1D222AB980B5F6CA619CB0E2659C9EDEED5EE059E47D36DFF296",
+      "file": "tt-RU\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "50FF3735851BB35BA12710C954140BE64884C7F68EB1DD89EBA03BF48AB77C76",
+      "file": "ug-CN\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 27448
+    },
+    {
+      "app": "reactor",
+      "sha256": "731F555BB2C8DC4F68EDF19E17671524E2C8041B92C1361B51352FBEA5933C92",
+      "file": "ug-CN\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "52EE36538FC55241822D389A33B55FB205C8E0B9B0B69D683D9B49BABB84E73C",
+      "file": "uk-UA\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 27960
+    },
+    {
+      "app": "reactor",
+      "sha256": "4A84D3B62475A710088ED053AE1AD2A63012C9FD2334C92FA46EC735E4B3887A",
+      "file": "uk-UA\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "68A856DD5676A1BE9B9D234B11DA76E764346A421FBD5C3A028EB1F99C7BB7C1",
+      "file": "ur-PK\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 26424
+    },
+    {
+      "app": "reactor",
+      "sha256": "93056C007374A35FF0BE3E2CBB2E392E03AC15C9B16FDC438C9F48BE54F2FDBF",
+      "file": "ur-PK\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "17FB45EC2F5FFCAB9C4FE08039ADB27FC86D16A027B5E7D4938BB4B9DF5CD37E",
+      "file": "uz-Latn-UZ\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 27960
+    },
+    {
+      "app": "reactor",
+      "sha256": "FC3247D5BC1A9CFB173D14DFB0F2DEDBD85EC0E3ABFAE04CD2CE6C8C09339DC3",
+      "file": "uz-Latn-UZ\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14176
+    },
+    {
+      "app": "reactor",
+      "sha256": "E50F20B0ACC5B733142AE340BE8974121C4609BC91859F7D55EF6B1E4689775F",
+      "file": "vi-VN\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 26936
+    },
+    {
+      "app": "reactor",
+      "sha256": "F59F9644AA9EA965CB4583F92EB51DE875391FEEA1A11393385FCD611C5F9C32",
+      "file": "vi-VN\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 14136
+    },
+    {
+      "app": "reactor",
+      "sha256": "AB380B957FE5F4C86999942B700836FA21E93284FB9ED5824AD7E4A249903E8F",
+      "file": "zh-CN\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 21344
+    },
+    {
+      "app": "reactor",
+      "sha256": "FA4D75B58DD453BF34421908E59EB6B447DF4600F4D04AE94F5F9CA846AEBD39",
+      "file": "zh-CN\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 13664
+    },
+    {
+      "app": "reactor",
+      "sha256": "855DCAE530A5845B584A96136FDFBE8E69D6573A205E0A7A9B2BED7BF62852D2",
+      "file": "zh-TW\\Microsoft.ui.xaml.dll.mui",
+      "bytes": 21304
+    },
+    {
+      "app": "reactor",
+      "sha256": "9BD77E7C7A869D697EF3AB220763254A0957DB64996E5B1055B1A810BF8C04AB",
+      "file": "zh-TW\\Microsoft.UI.Xaml.Phone.dll.mui",
+      "bytes": 13624
+    },
+    {
+      "app": "gpui",
+      "sha256": "EE7262182BFC17D9734AF94C1879F5B665DBFBCA6A44FBEE4297527FBDDD0BA3",
+      "file": "gpui-editor.exe",
+      "bytes": 9075200
+    },
+    {
+      "app": "gpui",
+      "sha256": "BD96472ABD1519DB0CCA6A9EDFBE1B74FEAA1231AE085A8650DC2B39E86F2F8B",
+      "file": "gpui-graphs.exe",
+      "bytes": 8763392
+    },
+    {
+      "app": "gpui",
+      "sha256": "4687A8BD6DA71F85C5CFD65682C3EC624C7DA40A003CBB7AEA526740410B7210",
+      "file": "gpui-grid.exe",
+      "bytes": 9040384
+    },
+    {
+      "app": "gpui",
+      "sha256": "9CED07A9577DC1E9E8665F321114D752DDE9D85AEF188B79C07E24CCA31CAFD0",
+      "file": "gpui-table.exe",
+      "bytes": 9145856
+    }
+  ],
+  "completed_trials": 45,
+  "finished_utc": "2026-12-17T12:31:43.3487894Z"
+}

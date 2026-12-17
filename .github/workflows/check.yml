@@ -1,0 +1,25 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Report tests
+        shell: pwsh
+        run: |
+          .\tests\metrics.ps1
+          .\tests\report.ps1
+      - name: Shared tests
+        run: cargo test --locked --manifest-path shared\Cargo.toml
+      - name: Format
+        shell: pwsh
+        run: |
+          foreach ($path in 'shared', 'probe', 'apps\windows-ui', 'apps\gpui', 'apps\reactor') {
+            cargo fmt --manifest-path "$path\Cargo.toml" --all --check
+            if ($LASTEXITCODE) { exit 1 }
+          }

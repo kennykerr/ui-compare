@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300" role="img">
+<title>Private MB after observation by workload size</title>
+<rect width="720" height="300" fill="white"/><g font-family="Segoe UI, sans-serif" font-size="12" fill="#24292f">
+<text x="60" y="22">Private MB after observation (median; see table and ranges)</text>
+<text x="60" y="40">Quiet-machine observations; 3 measured runs per app</text>
+<path d="M60 235 H690" stroke="#d0d7de"/><text x="50" y="239" text-anchor="end">0</text>
+<path d="M60 190 H690" stroke="#d0d7de"/><text x="50" y="194" text-anchor="end">57.27</text>
+<path d="M60 145 H690" stroke="#d0d7de"/><text x="50" y="149" text-anchor="end">114.53</text>
+<path d="M60 100 H690" stroke="#d0d7de"/><text x="50" y="104" text-anchor="end">171.8</text>
+<path d="M60 55 H690" stroke="#d0d7de"/><text x="50" y="59" text-anchor="end">229.06</text>
+<text x="60" y="255" text-anchor="middle">5</text>
+<text x="690" y="255" text-anchor="middle">20</text>
+<polyline points="60,161.41 690,87.01" fill="none" stroke="#0969da" stroke-width="2"/>
+<circle cx="60" cy="161.41" r="3" fill="#0969da"/>
+<circle cx="690" cy="87.01" r="3" fill="#0969da"/>
+<text x="60" y="280" fill="#0969da">windows-ui</text>
+<polyline points="60,155.27 690,131.81" fill="none" stroke="#8250df" stroke-width="2"/>
+<circle cx="60" cy="155.27" r="3" fill="#8250df"/>
+<circle cx="690" cy="131.81" r="3" fill="#8250df"/>
+<text x="250" y="280" fill="#8250df">GPUI</text>
+<polyline points="60,147.44 690,71.36" fill="none" stroke="#9a6700" stroke-width="2"/>
+<circle cx="60" cy="147.44" r="3" fill="#9a6700"/>
+<circle cx="690" cy="71.36" r="3" fill="#9a6700"/>
+<text x="440" y="280" fill="#9a6700">WinUI (Reactor)</text>
+</g></svg>

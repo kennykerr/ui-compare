@@ -1,0 +1,15 @@
+[workspace]
+members = ["grid", "graphs", "table", "editor"]
+resolver = "3"
+
+[workspace.dependencies]
+compare-workload = { path = "../../shared" }
+windows-reactor = { git = "https://github.com/microsoft/windows-rs", rev = "6231586776c0b02722bca7ab39565e98855560e0" }
+windows-reactor-setup = { git = "https://github.com/microsoft/windows-rs", rev = "6231586776c0b02722bca7ab39565e98855560e0" }
+windows-canvas = { git = "https://github.com/microsoft/windows-rs", rev = "6231586776c0b02722bca7ab39565e98855560e0", features = ["reactor"] }
+windows-text = { git = "https://github.com/microsoft/windows-rs", rev = "6231586776c0b02722bca7ab39565e98855560e0" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"

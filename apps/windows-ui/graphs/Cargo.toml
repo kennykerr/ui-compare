@@ -1,0 +1,11 @@
+[package]
+name = "ui-graphs"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+compare-workload.workspace = true
+windows-ui.workspace = true
+windows-canvas.workspace = true
+windows-text.workspace = true

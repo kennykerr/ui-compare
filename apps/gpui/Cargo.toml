@@ -1,0 +1,14 @@
+[workspace]
+members = ["grid", "graphs", "table", "editor"]
+resolver = "3"
+
+[workspace.dependencies]
+compare-workload = { path = "../../shared" }
+gpui = { git = "https://github.com/zed-industries/gpui", rev = "29358526635178823e10facbc4c0d1f713deeb0f" }
+gpui_platform = { git = "https://github.com/zed-industries/gpui", rev = "29358526635178823e10facbc4c0d1f713deeb0f" }
+unicode-segmentation = "1.14"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"
